@@ -171,6 +171,8 @@ export class MeshRope extends Mesh
         const { texture, points, textureScale, ...rest } = { ...MeshRope.defaultOptions, ...options };
         const ropeGeometry = new RopeGeometry(definedProps({ width: texture.height, points, textureScale }));
 
+        ropeGeometry._textureWidth = texture.width;
+
         if (textureScale > 0)
         {
             // attempt to set UV wrapping, will fail on non-power of two textures
@@ -191,9 +193,10 @@ export class MeshRope extends Mesh
     {
         const geometry: RopeGeometry = this.geometry as any;
 
-        if (this.autoUpdate || geometry._width !== this.texture.height)
+        if (this.autoUpdate || geometry._width !== this.texture.height || geometry._textureWidth !== this.texture.width)
         {
             geometry._width = this.texture.height;
+            geometry._textureWidth = this.texture.width;
             geometry.update();
         }
     }

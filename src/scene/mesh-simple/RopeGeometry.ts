@@ -73,6 +73,12 @@ export class RopeGeometry extends MeshGeometry
     public _width: number;
 
     /**
+     * The texture width used for UV tiling when `textureScale > 0`.
+     * @internal
+     */
+    public _textureWidth: number;
+
+    /**
      * @param options - Options to be applied to rope geometry
      */
     constructor(options: RopeGeometryOptions)
@@ -87,6 +93,7 @@ export class RopeGeometry extends MeshGeometry
 
         this.points = points;
         this._width = width;
+        this._textureWidth = width;
         this.textureScale = textureScale;
 
         this._build();
@@ -136,7 +143,7 @@ export class RopeGeometry extends MeshGeometry
 
         let amount = 0;
         let prev = points[0];
-        const textureWidth = this._width * this.textureScale;
+        const textureWidth = this._textureWidth * this.textureScale || 1;
         const total = points.length; // - 1;
 
         for (let i = 0; i < total; i++)
